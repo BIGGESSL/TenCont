@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ТОП-10 стран для посещения в 2026 году</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container header-content">
+            <div class="header-text">
+                <h1><i class="fas fa-plane-departure"></i> ТОП-10 стран 2026</h1>
+                <p class="subtitle">Голубые горизонты будущего. Открой для себя светлые направления нового года.</p>
+                <div class="year">2026</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Вступление -->
+        <section class="intro">
+            <p>2026 год станет годом <strong>голубых путешествий</strong> — чистых, прозрачных и наполненных свежим воздухом.</p>
+        </section>
+
+        <!-- Форма для добавления страны -->
+        <div class="add-country-form">
+            <h3><i class="fas fa-plus-circle"></i> Добавить свою страну</h3>
+            <form id="countryForm">
+                <div class="form-group">
+                    <input type="text" id="countryName" placeholder="Название страны" required>
+                    <input type="text" id="countryFlag" placeholder="Эмодзи флага (например 🇷🇺)" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="countryDescription" placeholder="Описание страны" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <select id="countryPrice">
+                        <option value="$">Бюджетная ($)</option>
+                        <option value="$$">Средняя ($$)</option>
+                        <option value="$$$">Дорогая ($$$)</option>
+                        <option value="$$$$">Премиум ($$$$)</option>
+                    </select>
+                    <select id="countryTags" multiple>
+                        <option value="tech">Технологии</option>
+                        <option value="nature">Природа</option>
+                        <option value="culture">Культура</option>
+                        <option value="budget">Бюджет</option>
+                    </select>
+                </div>
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-save"></i> Добавить страну
+                </button>
+            </form>
+        </div>
+
+        <!-- Фильтры и сортировка -->
+        <div class="controls">
+            <div class="filters">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-globe-americas"></i> Все страны
+                </button>
+                <button class="filter-btn" data-filter="tech">
+                    <i class="fas fa-robot"></i> Технологии
+                </button>
+                <button class="filter-btn" data-filter="nature">
+                    <i class="fas fa-mountain"></i> Природа
+                </button>
+                <button class="filter-btn" data-filter="culture">
+                    <i class="fas fa-landmark"></i> Культура
+                </button>
+                <button class="filter-btn" data-filter="budget">
+                    <i class="fas fa-wallet"></i> Бюджет
+                </button>
+            </div>
+
+            <div class="sort-controls">
+                <button class="sort-btn" id="sortByPrice">
+                    <i class="fas fa-sort-amount-down"></i> Сортировать по цене
+                </button>
+                <button class="sort-btn" id="resetSort">
+                    <i class="fas fa-redo"></i> Сбросить
+                </button>
+            </div>
+        </div>
+
+        <!-- Статистика -->
+        <div class="stats">
+            <div class="stat-item">
+                <i class="fas fa-globe-americas"></i>
+                <span>Всего стран: <strong id="totalCountries">10</strong></span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-heart"></i>
+                <span>В избранном: <strong id="favoritesCount">0</strong></span>
+            </div>
+            <div class="stat-item">
+                <i class="fas fa-filter"></i>
+                <span>Фильтр: <strong id="currentFilter">Все</strong></span>
+            </div>
+        </div>
+
+        <!-- Сетка с карточками стран -->
+        <div class="countries-grid">
+            <!-- Карточка 1 - Япония -->
+            <div class="country-card" data-id="1" data-price="4" data-tags="tech culture">
+                <div class="rank">1</div>
+                <button class="favorite-btn">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Япония" class="country-img">
+                <div class="card-content">
+                    <h3>Япония <span class="flag">🇯🇵</span></h3>
+                    <div class="tags">
+                        <span class="tag tech">Технологии</span>
+                        <span class="tag culture">Культура</span>
+                        <span class="price-badge">$$$$</span>
+                    </div>
+                    <p>К Олимпиаде 2026 в Саппоро откроют новые умные города и цифровые музеи.</p>
+                    <div class="info">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Лучшее время: <strong>апрель-май</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-wallet"></i>
+                            <span>Уровень цен: <strong>$$$$</strong></span>
+                        </div>
+                    </div>
+                    <button class="details-btn">
+                        <i class="fas fa-info-circle"></i> Подробнее
+                    </button>
+                </div>
+            </div>
+
+            <!-- Карточка 2 - Перу -->
+            <div class="country-card" data-id="2" data-price="2" data-tags="nature culture budget">
+                <div class="rank">2</div>
+                <button class="favorite-btn">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Перу" class="country-img">
+                <div class="card-content">
+                    <h3>Перу <span class="flag">🇵🇪</span></h3>
+                    <div class="tags">
+                        <span class="tag nature">Природа</span>
+                        <span class="tag culture">Культура</span>
+                        <span class="tag budget">Бюджет</span>
+                        <span class="price-badge">$$</span>
+                    </div>
+                    <p>Новый "зеленый" маршрут к Мачу-Пикчу через облачные леса.</p>
+                    <div class="info">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Лучшее время: <strong>июнь-август</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-wallet"></i>
+                            <span>Уровень цен: <strong>$$</strong></span>
+                        </div>
+                    </div>
+                    <button class="details-btn">
+                        <i class="fas fa-info-circle"></i> Подробнее
+                    </button>
+                </div>
+            </div>
+
+            <!-- Карточка 3 - Польша -->
+            <div class="country-card" data-id="3" data-price="1" data-tags="culture budget">
+                <div class="rank">3</div>
+                <button class="favorite-btn">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="https://images.unsplash.com/photo-1590077428593-a55bb07c4665?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Польша" class="country-img">
+                <div class="card-content">
+                    <h3>Польша <span class="flag">🇵🇱</span></h3>
+                    <div class="tags">
+                        <span class="tag culture">Культура</span>
+                        <span class="tag budget">Бюджет</span>
+                        <span class="price-badge">$</span>
+                    </div>
+                    <p>Вроцлав - культурная столица Европы 2026.</p>
+                    <div class="info">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Лучшее время: <strong>май-сентябрь</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-wallet"></i>
+                            <span>Уровень цен: <strong>$</strong></span>
+                        </div>
+                    </div>
+                    <button class="details-btn">
+                        <i class="fas fa-info-circle"></i> Подробнее
+                    </button>
+                </div>
+            </div>
+
+            <!-- Карточка 4 - Руанда -->
+            <div class="country-card" data-id="4" data-price="3" data-tags="nature">
+                <div class="rank">4</div>
+                <button class="favorite-btn">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="https://images.unsplash.com/photo-1523805009345-7448845a9e53?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Руанда" class="country-img">
+                <div class="card-content">
+                    <h3>Руанда <span class="flag">🇷🇼</span></h3>
+                    <div class="tags">
+                        <span class="tag nature">Природа</span>
+                        <span class="price-badge">$$$</span>
+                    </div>
+                    <p>Лидер экологического туризма. Знаменитые горные гориллы.</p>
+                    <div class="info">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Лучшее время: <strong>декабрь-февраль</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-wallet"></i>
+                            <span>Уровень цен: <strong>$$$</strong></span>
+                        </div>
+                    </div>
+                    <button class="details-btn">
+                        <i class="fas fa-info-circle"></i> Подробнее
+                    </button>
+                </div>
+            </div>
+
+            <!-- Карточка 5 - Норвегия -->
+            <div class="country-card" data-id="5" data-price="4" data-tags="nature tech">
+                <div class="rank">5</div>
+                <button class="favorite-btn">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Норвегия" class="country-img">
+                <div class="card-content">
+                    <h3>Норвегия <span class="flag">🇳🇴</span></h3>
+                    <div class="tags">
+                        <span class="tag nature">Природа</span>
+                        <span class="tag tech">Технологии</span>
+                        <span class="price-badge">$$$$</span>
+                    </div>
+                    <p>Завершение строительства Arctic Circle Road.</p>
+                    <div class="info">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Лучшее время: <strong>январь-март</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-wallet"></i>
+                            <span>Уровень цен: <strong>$$$$</strong></span>
+                        </div>
+                    </div>
+                    <button class="details-btn">
+                        <i class="fas fa-info-circle"></i> Подробнее
+                    </button>
+                </div>
+            </div>
+
+            <!-- Карточка 6 - Вьетнам -->
+            <div class="country-card" data-id="6" data-price="1" data-tags="nature culture budget">
+                <div class="rank">6</div>
+                <button class="favorite-btn">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="https://images.unsplash.com/photo-1528127269322-539801943592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Вьетнам" class="country-img">
+                <div class="card-content">
+                    <h3>Вьетнам <span class="flag">🇻🇳</span></h3>
+                    <div class="tags">
+                        <span class="tag nature">Природа</span>
+                        <span class="tag culture">Культура</span>
+                        <span class="tag budget">Бюджет</span>
+                        <span class="price-badge">$</span>
+                    </div>
+                    <p>Скрытые пляжи и аутентичная кухня.</p>
+                    <div class="info">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Лучшее время: <strong>февраль-апрель</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-wallet"></i>
+                            <span>Уровень цен: <strong>$</strong></span>
+                        </div>
+                    </div>
+                    <button class="details-btn">
+                        <i class="fas fa-info-circle"></i> Подробнее
+                    </button>
+                </div>
+            </div>
+
+            <!-- Карточка 7 - Португалия -->
+            <div class="country-card" data-id="7" data-price="2" data-tags="tech nature">
+                <div class="rank">7</div>
+                <button class="favorite-btn">
+                    <i class="far fa-heart"></i>
+                </button>
+                <img src="https://images.unsplash.com/photo-1555881400-74d7acaacd8b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Португалия" class="country-img">
+                <div class="card-content">
+                    <h3>Португалия <span class="flag">🇵🇹</span></h3>
+                    <div class="tags">
+                        <span class="tag tech">Технологии</span>
+                        <span class="tag nature">Природа</span>
+                        <span class="price-badge">$$</span>
+                    </div>
+                    <p>Азорские острова - новый хит для удаленной работы.</p>
+                    <div class="info">
+                        <div class="info-item">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Лучшее время: <strong>апрель-октябрь</strong></span>
+                        </div>
+                        <div class="info-item">
+                            <i class="fas fa-wallet"></i>
+                            <span>Уровень цен: <strong>$$</strong></span>
+                        </div>
+                    </div>
+                    <button class="details-btn">
+                        <i class="fas fa-info-circle"></i> Подробнее
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Кнопка загрузки стран -->
+        <div class="load-more">
+            <button id="loadCountriesBtn" class="load-btn">
+                <i class="fas fa-download"></i> Загрузить еще страны
+            </button>
+            <div class="loading" id="loadingIndicator" style="display: none;">
+                <i class="fas fa-spinner fa-spin"></i> Загрузка...
+            </div>
+        </div>
+
+        <!-- Заключение -->
+        <section class="conclusion">
+            <div class="conclusion-header">
+                <i class="fas fa-water"></i>
+                <h2>Голубые путешествия 2026</h2>
+            </div>
+            <p>2026 год будет посвящен <strong>чистым, прозрачным и свежим</strong> направлениям.</p>
+
+            <div class="tip">
+                <i class="fas fa-lightbulb"></i>
+                <div>
+                    <strong>Совет от экспертов:</strong> Выбирайте направления с голубым флагом!
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-globe-americas"></i>
+                    <span>Голубые Горизонты</span>
+                </div>
+                <p>© 2026 Проект о светлых направлениях будущего.</p>
+                <div class="social">
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="#" class="social-btn">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Подключение JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+/* Основные сбросы */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f8ff;
+    color: #2c3e50;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Шапка */
+header {
+    background: linear-gradient(135deg, #87ceeb 0%, #b0e0e6 100%);
+    color: #1a3a5f;
+    padding: 60px 0 40px;
+    text-align: center;
+    border-bottom-left-radius: 30px;
+    border-bottom-right-radius: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+header h1 i {
+    color: #1a3a5f;
+    margin-right: 15px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    color: #2c5282;
+    margin-bottom: 20px;
+}
+
+.year {
+    display: inline-block;
+    background: #1a3a5f;
+    color: white;
+    font-size: 1.5rem;
+    padding: 10px 30px;
+    border-radius: 50px;
+}
+
+/* Вступление */
+.intro {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 30px 0;
+    box-shadow: 0 5px 15px rgba(135, 206, 250, 0.1);
+}
+
+/* Форма */
+.add-country-form {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin: 30px 0;
+    box-shadow: 0 5px 15px rgba(135, 206, 250, 0.1);
+}
+
+.add-country-form h3 {
+    color: #1a3a5f;
+    margin-bottom: 20px;
+}
+
+.form-group {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #e0f7ff;
+    border-radius: 10px;
+    font-family: inherit;
+}
+
+.form-group select[multiple] {
+    height: 100px;
+}
+
+.submit-btn {
+    background: #87ceeb;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.submit-btn:hover {
+    background: #4682b4;
+}
+
+/* Управление */
+.controls {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin: 30px 0;
+    box-shadow: 0 5px 15px rgba(135, 206, 250, 0.1);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    background: #f0f8ff;
+    border: 2px solid #87ceeb;
+    border-radius: 25px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-btn.active {
+    background: #87ceeb;
+    color: white;
+}
+
+.sort-controls {
+    display: flex;
+    gap: 15px;
+}
+
+.sort-btn {
+    padding: 10px 20px;
+    background: #f0f8ff;
+    border: 2px solid #4682b4;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.sort-btn:hover {
+    background: #4682b4;
+    color: white;
+}
+
+/* Статистика */
+.stats {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.stat-item {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 3px 10px rgba(135, 206, 250, 0.1);
+}
+
+.stat-item i {
+    color: #4682b4;
+}
+
+/* Сетка стран */
+.countries-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 30px;
+    margin: 40px 0;
+}
+
+/* Карточка страны */
+.country-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(135, 206, 250, 0.15);
+    transition: transform 0.3s;
+    position: relative;
+}
+
+.country-card:hover {
+    transform: translateY(-5px);
+}
+
+.rank {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #1a3a5f;
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+.favorite-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: white;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.favorite-btn.active {
+    color: #ff6b6b;
+}
+
+.favorite-btn:hover {
+    background: #f8f9fa;
+}
+
+.country-img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.card-content h3 {
+    color: #1a3a5f;
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.flag {
+    font-size: 1.3rem;
+    margin-left: 5px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.tag {
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.tag.tech {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.tag.nature {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.tag.culture {
+    background: #f3e5f5;
+    color: #7b1fa2;
+}
+
+.tag.budget {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.price-badge {
+    background: #74b9ff;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    margin-left: auto;
+}
+
+.card-content p {
+    color: #4a5568;
+    margin: 15px 0;
+    line-height: 1.5;
+}
+
+.info {
+    background: #f8f9fa;
+    padding: 15px;
+    border-radius: 10px;
+    margin: 15px 0;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.info-item:last-child {
+    margin-bottom: 0;
+}
+
+.info-item i {
+    color: #4682b4;
+}
+
+.details-btn {
+    width: 100%;
+    padding: 12px;
+    background: #87ceeb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.details-btn:hover {
+    background: #4682b4;
+}
+
+/* Загрузка */
+.load-more {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.load-btn {
+    padding: 15px 30px;
+    background: #87ceeb;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.load-btn:hover {
+    background: #4682b4;
+}
+
+.loading {
+    margin-top: 20px;
+    color: #4682b4;
+    font-size: 1.1rem;
+}
+
+/* Заключение */
+.conclusion {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    margin: 40px 0;
+    box-shadow: 0 5px 15px rgba(135, 206, 250, 0.1);
+}
+
+.conclusion-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.conclusion-header i {
+    font-size: 2rem;
+    color: #87ceeb;
+}
+
+.conclusion h2 {
+    color: #1a3a5f;
+    font-size: 1.8rem;
+}
+
+.tip {
+    background: #e6f7ff;
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid #4682b4;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.tip i {
+    color: #4682b4;
+    font-size: 1.5rem;
+}
+
+/* Подвал */
+footer {
+    background: #1a3a5f;
+    color: white;
+    padding: 40px 0;
+    margin-top: 60px;
+    text-align: center;
+}
+
+.footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.3rem;
+    margin-bottom: 20px;
+}
+
+.footer-logo i {
+    color: #87ceeb;
+}
+
+footer p {
+    margin-bottom: 20px;
+    opacity: 0.9;
+}
+
+.social {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+}
+
+.social-btn:hover {
+    background: #87ceeb;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .countries-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group {
+        flex-direction: column;
+    }
+
+    .filters {
+        justify-content: center;
+    }
+
+    .stats {
+        flex-direction: column;
+    }
+
+    .sort-controls {
+        flex-direction: column;
+    }
+}
